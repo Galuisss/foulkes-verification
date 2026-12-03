@@ -1,0 +1,49 @@
+name = "foulkes"
+defaultTargets = ["Foulkes", "FoulkesCert"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Foulkes"
+
+[[input_file]]
+name = "source78"
+path = "FoulkesCert/Data/r7-d8-j7.bin"
+
+[[input_file]]
+name = "target78"
+path = "FoulkesCert/Data/r7-d7-j8.bin"
+
+[[input_file]]
+name = "seedFour"
+path = "SmallSeedData/four-marked-horner.json"
+
+[[input_file]]
+name = "seedFive"
+path = "SmallSeedData/five-ternary-horner.json"
+
+[[input_file]]
+name = "seedSix"
+path = "SmallSeedData/six-single-x-horner.json"
+
+[[input_file]]
+name = "seedSeven"
+path = "SmallSeedData/seven-single-x-horner.json"
+
+[[lean_lib]]
+name = "FoulkesCert"
+needs = ["source78", "target78", "seedFour", "seedFive", "seedSix", "seedSeven"]
+dynlibs = ["+Foulkes.Finite.Packed:dynlib", "+Foulkes.Finite.IndexedNewton:dynlib", "+Foulkes.Finite.Cache:dynlib"]
+
+[[lean_exe]]
+name = "checkPlethysm"
+root = "FoulkesCert.Run"
+
+[[require]]
+name = "AlonTarsiPaper1"
+git = "https://github.com/david44hello/paper_alon-tarsi-1992-congruences.git"
+rev = "531ff7a66f3cd398912e78b9d09ffd96fd12396f"
+subDir = "lean"

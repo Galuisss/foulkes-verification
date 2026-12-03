@@ -1,0 +1,18 @@
+import Foulkes
+import FoulkesCert
+
+#check Foulkes.foulkes_boundary_embedding
+#print axioms Foulkes.foulkes_boundary_embedding
+#check Foulkes.odd_canonical_surjective
+#print axioms Foulkes.odd_canonical_surjective
+#check Foulkes.nine_canonical_from_forty
+#print axioms Foulkes.nine_canonical_from_forty
+#check Foulkes.decic_rectangle_test
+#print axioms Foulkes.decic_rectangle_test
+#check Foulkes.ten_canonical_from_sixty_two_of_certificates
+#print axioms Foulkes.ten_canonical_from_sixty_two_of_certificates
+#check Foulkes.Finite.SevenEight.embedding_native
+#print axioms Foulkes.Finite.SevenEight.embedding_native
+
+#check Foulkes.ThirdBoundary.canonical_surjective_three_below_square
+#print axioms Foulkes.ThirdBoundary.canonical_surjective_three_below_square

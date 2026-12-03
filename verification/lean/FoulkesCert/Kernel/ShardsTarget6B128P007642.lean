@@ -1,0 +1,21 @@
+import Foulkes.Finite.ProofShards
+import FoulkesCert.Data.SevenEight
+import FoulkesCert.Kernel.ShardsTarget6B128P007643
+import FoulkesCert.Kernel.ShardsTarget6B128P007642G001
+import FoulkesCert.Kernel.ShardsTarget6B128P007642G003
+
+namespace Foulkes.Finite.SevenEight.KernelShards.Target6B128.P007642
+set_option Elab.async false
+set_option maxRecDepth 20000
+set_option maxHeartbeats 20000000
+
+theorem c0 : rowShardChildren indices target 6 [1,4] 3 38 3 2 0 1 = true :=
+  rowShardChildren_singleton indices target 6 [1,4] 3 38 3 2 0 Foulkes.Finite.SevenEight.KernelShards.Target6B128.P007643.checked
+theorem c1 : rowShardChildren indices target 6 [1,4] 3 38 3 2 1 2 = true :=
+  Foulkes.Finite.SevenEight.KernelShards.Target6B128.P007642G001.checked
+theorem c2 : rowShardChildren indices target 6 [1,4] 3 38 3 2 3 2 = true :=
+  Foulkes.Finite.SevenEight.KernelShards.Target6B128.P007642G003.checked
+theorem checked : rowShard indices target 6 [1,4] 5 38 3 2 = true :=
+  rowShard_of_children indices target 6 [1,4] 3 38 3 2 (rowShardChildren_append indices target 6 [1,4] 3 38 3 2 0 1 4 c0 (rowShardChildren_append indices target 6 [1,4] 3 38 3 2 1 2 2 c1 (c2)))
+
+end Foulkes.Finite.SevenEight.KernelShards.Target6B128.P007642
